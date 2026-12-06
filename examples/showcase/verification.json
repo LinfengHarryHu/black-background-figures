@@ -1,0 +1,174 @@
+{
+  "candidate_script_hashes": {
+    "region_theme.py": "0396f9ab0b4fae738686cfd73b8f2f3e7e696e674124720663eb6a1a0b19f4b0",
+    "pixel_theme.py": "32d9f04082c73f231c2392b08efdabc380e26bf78b8f5334cebf2347d1e9cff5",
+    "verify_theme.py": "1d6959fc74a8eba05ecd49f3b186b11d3e50ed1d68d9fc126bacc84ce69e77de"
+  },
+  "cases": [
+    {
+      "case": "01_curves",
+      "method": "source-code restyling",
+      "data_sha256": "3a3bd8ccce181af861b215c7912d72547b633ad5ab4f5b85583cbea9e4877c1c",
+      "same_data_axes_colors_markers_and_errors": true,
+      "pixel_verifier": "not applicable"
+    },
+    {
+      "case": "02_schematic",
+      "method": "region_theme 0.3.0",
+      "source_sha256": "5f60c503fce98afc8e763f209fecb13039383c4896c8869397f57619641f3d01",
+      "verification": {
+        "passed": true,
+        "checks": {
+          "source_file_hash": true,
+          "output_file_hash": true,
+          "mask_file_hash": true,
+          "review_file_hash": true,
+          "script_hash": true,
+          "source_pixel_hash": true,
+          "output_pixel_hash": true,
+          "dimensions": true,
+          "exact_replay": true,
+          "exact_mask": true,
+          "exact_review_mask": true,
+          "region_stats": true,
+          "selected_count": true,
+          "color_metadata": true,
+          "alpha_unchanged": true,
+          "unselected_unchanged": true,
+          "saved_mask_inverse": true
+        },
+        "visual_review": "pending",
+        "claim_boundary": "Pixel and record verification only; no scientific or perceptual equivalence claim."
+      },
+      "pixels_with_chroma_above_24_unchanged": true
+    },
+    {
+      "case": "G1",
+      "method": "region_theme 0.3.0",
+      "source_sha256": "718ef025b93154c347aaaa1d064eea442ac7682a9546cbe0a0c8743a9574a2b6",
+      "verification": {
+        "passed": true,
+        "checks": {
+          "source_file_hash": true,
+          "output_file_hash": true,
+          "mask_file_hash": true,
+          "review_file_hash": true,
+          "script_hash": true,
+          "source_pixel_hash": true,
+          "output_pixel_hash": true,
+          "dimensions": true,
+          "exact_replay": true,
+          "exact_mask": true,
+          "exact_review_mask": true,
+          "region_stats": true,
+          "selected_count": true,
+          "color_metadata": true,
+          "alpha_unchanged": true,
+          "unselected_unchanged": true,
+          "saved_mask_inverse": true
+        },
+        "visual_review": "pending",
+        "claim_boundary": "Pixel and record verification only; no scientific or perceptual equivalence claim."
+      },
+      "source": "Yoon et al., Science (2026), Fig. 1F; doi:10.1126/science.aei3472",
+      "distribution": "local review; no upload",
+      "baseline_verification": true
+    },
+    {
+      "case": "G2",
+      "method": "region_theme 0.3.0",
+      "source_sha256": "9ce250702511c30a936dd3516f5500ccc4355d2d097bb7d351b46b77f0b0440d",
+      "verification": {
+        "passed": true,
+        "checks": {
+          "source_file_hash": true,
+          "output_file_hash": true,
+          "mask_file_hash": true,
+          "review_file_hash": true,
+          "script_hash": true,
+          "source_pixel_hash": true,
+          "output_pixel_hash": true,
+          "dimensions": true,
+          "exact_replay": true,
+          "exact_mask": true,
+          "exact_review_mask": true,
+          "region_stats": true,
+          "selected_count": true,
+          "color_metadata": true,
+          "alpha_unchanged": true,
+          "unselected_unchanged": true,
+          "saved_mask_inverse": true
+        },
+        "visual_review": "pending",
+        "claim_boundary": "Pixel and record verification only; no scientific or perceptual equivalence claim."
+      },
+      "source": "Yoon et al., Science (2026), Fig. 1F; doi:10.1126/science.aei3472",
+      "distribution": "local review; no upload",
+      "baseline_verification": true
+    },
+    {
+      "case": "04_heatmap",
+      "method": "region_theme 0.3.0",
+      "source_sha256": "24f794f5c5a4f847f0ef6eb3c2b5ad604ccaa0c5109ac7b0763b53d2f7892c22",
+      "verification": {
+        "passed": true,
+        "checks": {
+          "source_file_hash": true,
+          "output_file_hash": true,
+          "mask_file_hash": true,
+          "review_file_hash": true,
+          "script_hash": true,
+          "source_pixel_hash": true,
+          "output_pixel_hash": true,
+          "dimensions": true,
+          "exact_replay": true,
+          "exact_mask": true,
+          "exact_review_mask": true,
+          "region_stats": true,
+          "selected_count": true,
+          "color_metadata": true,
+          "alpha_unchanged": true,
+          "unselected_unchanged": true,
+          "saved_mask_inverse": true
+        },
+        "visual_review": "pending",
+        "claim_boundary": "Pixel and record verification only; no scientific or perceptual equivalence claim."
+      },
+      "heatmap_and_colorbar_pixels_identical": true
+    }
+  ],
+  "visual_review": "Agent inspected all four comparison boards; user review pending",
+  "user_acceptance": "pending",
+  "board_composition": "Separate display layout; raw conversion outputs retain source dimensions.",
+  "extra_checks": {
+    "02_schematic": {
+      "dimensions_unchanged": true,
+      "alpha_unchanged": true,
+      "protected_rectangles_unchanged": true,
+      "input_identical_to_initial_trial": true
+    },
+    "03_structures/G1": {
+      "dimensions_unchanged": true,
+      "alpha_unchanged": true,
+      "protected_rectangles_unchanged": true,
+      "input_identical_to_initial_trial": true
+    },
+    "03_structures/G2": {
+      "dimensions_unchanged": true,
+      "alpha_unchanged": true,
+      "protected_rectangles_unchanged": true,
+      "input_identical_to_initial_trial": true
+    },
+    "04_heatmap": {
+      "dimensions_unchanged": true,
+      "alpha_unchanged": true,
+      "protected_rectangles_unchanged": true,
+      "input_identical_to_initial_trial": true
+    }
+  },
+  "limitations": [
+    "Real structures retain thin fringes and speckled shading; label protection improves readability but does not reconstruct detail.",
+    "Initial exact-neutral settings missed tinted neutral text; rectangular circle protection retained white corners. Rejected trial preserved in round1.",
+    "Synthetic fixtures demonstrate known, manually specified roles; no claim of general automatic segmentation."
+  ]
+}

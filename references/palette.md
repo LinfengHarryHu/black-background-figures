@@ -1,10 +1,8 @@
 # Palette and figure decisions
 
-Use black `#000000`, main text `#F6F7FA`, and secondary text `#BCC5D1`. On black, prefer cyan `#56B4E9`, amber `#FFCB3B`, rose `#EF4797`, mint `#48C97D`, and lavender `#B9A6FF`. Keep no more than three simultaneous accent meanings in an ordinary panel. Avoid saturated dark blue, dark red, and green/red-only comparisons.
+Use black `#000000`, main text `#F6F7FA`, and secondary text `#BCC5D1`. On black, prefer cyan `#56B4E9`, amber `#FFCB3B`, rose `#EF4797`, mint `#48C97D`, and lavender `#B9A6FF`. For new schematics, keep the number of accent meanings small; do not remove existing categories to meet an arbitrary limit. Avoid saturated dark blue, dark red, and green/red-only comparisons.
 
-For VIPR, preserve guide RNA = rose, target DNA = amber, nontarget DNA = green. In original paper crops, preserve the original chain colors and include their legend. Gray is protein context; a highlighted residue may use cyan and an explicit label. Never reuse a chain color as an unrelated verdict of success or failure on the same figure.
-
-For ZnO coordinate renders, use O = coral `#FF7878`, N = light blue `#64A9FF`, S = yellow `#F3D35B`, C = pale gray `#B9C2CC`, H = white, Zn = blue-gray `#9FB1C1`. A selected atom may use a labeled outline rather than changing its elemental color. Site-specific colors from an accepted figure can be kept if its labels and legend are retained.
+For existing figures, source color meanings take precedence over a house palette. Preserve atom, chain, species and condition identities with their legends. A selected object can use a labeled outline instead of changing its categorical color. Do not reuse an established category color as an unrelated success/failure verdict.
 
 For new data plots, pair cyan circles/solid curves with amber squares/dashed curves. Additional series may use rose triangles and white diamonds. Preserve overlaps and replicate counts. A color adjustment must not change a y-axis scale, omit data, or convert a categorical value into a quantitative color scale.
 

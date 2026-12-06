@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+<title id="title">Make a figure fit a dark slide</title>
+<desc id="desc">Inspect the original, choose a source or pixel workflow, then compare the result. Keep data and meaningful colors. Preserve measured image regions.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#72dbcc" stroke-width="1.5"/></marker></defs>
+<rect width="1200" height="680" rx="22" fill="#10151c"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="48" y="55" fill="#72dbcc" font-size="17" font-weight="700" letter-spacing="2">BLACK BACKGROUND FIGURES</text>
+<text x="48" y="104" fill="#f5f6f8" font-size="36" font-weight="700">A dark slide. The same science.</text>
+<text x="48" y="140" fill="#b9c3d0" font-size="20">Choose the method that fits the figure. Check what changed.</text>
+<!-- Original and adapted miniature line-art drawings are illustrative. -->
+<rect x="48" y="184" width="280" height="206" rx="12" fill="#ffffff"/>
+<text x="70" y="218" fill="#202733" font-size="18" font-weight="700">Your original figure</text>
+<path d="M78 352H302M86 352V246" stroke="#252d36" stroke-width="2" fill="none"/>
+<path d="M90 258C145 257 145 326 208 332S276 337 294 337" fill="none" stroke="#dc5697" stroke-width="4"/>
+<path d="M90 277C152 275 173 297 210 302S265 310 294 311" fill="none" stroke="#398fbb" stroke-width="4"/>
+<circle cx="248" cy="253" r="16" fill="#ffd35a"/><text x="242" y="259" font-size="18" font-weight="700" fill="#161b22">A</text>
+<path d="M346 286H408" stroke="#72dbcc" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="432" y="206" width="336" height="164" rx="12" fill="#1c2935" stroke="#425568"/>
+<text x="600" y="247" text-anchor="middle" fill="#f5f6f8" font-size="24" font-weight="700">Restyle or recolor</text>
+<text x="600" y="285" text-anchor="middle" fill="#d2dae3" font-size="20">Keep category colors.</text>
+<text x="600" y="317" text-anchor="middle" fill="#d2dae3" font-size="20">Protect readable labels.</text>
+<text x="600" y="346" text-anchor="middle" fill="#72dbcc" font-size="17">No AI redrawing</text>
+<path d="M787 286H849" stroke="#72dbcc" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="872" y="184" width="280" height="206" rx="12" fill="#000000" stroke="#425568"/>
+<text x="894" y="218" fill="#f5f6f8" font-size="18" font-weight="700">Ready for a dark slide</text>
+<path d="M902 352H1126M910 352V246" stroke="#e2e7ed" stroke-width="2" fill="none"/>
+<path d="M914 258C969 257 969 326 1032 332S1100 337 1118 337" fill="none" stroke="#dc5697" stroke-width="4"/>
+<path d="M914 277C976 275 997 297 1034 302S1089 310 1118 311" fill="none" stroke="#398fbb" stroke-width="4"/>
+<circle cx="1072" cy="253" r="16" fill="#ffd35a"/><text x="1066" y="259" font-size="18" font-weight="700" fill="#161b22">A</text>
+<!-- Three routes, not three mandatory sequential operations. -->
+<g fill="#17212c" stroke="#344352"><rect x="48" y="423" width="352" height="146" rx="12"/><rect x="424" y="423" width="352" height="146" rx="12"/><rect x="800" y="423" width="352" height="146" rx="12"/></g>
+<g font-size="22" font-weight="700" fill="#f5f6f8"><text x="70" y="459">Have the source?</text><text x="446" y="459">Only have an image?</text><text x="822" y="459">Is brightness data?</text></g>
+<g font-size="20" fill="#b9c3d0"><text x="70" y="497">Restyle the same data</text><text x="70" y="529">or molecular coordinates.</text><text x="446" y="497">Change selected colors.</text><text x="446" y="529">Use separate rules by region.</text><text x="822" y="497">Keep measured pixels.</text><text x="822" y="529">A light panel is fine.</text></g>
+<path d="M48 602H1152" stroke="#344352"/>
+<text x="48" y="640" fill="#72dbcc" font-size="21" font-weight="700">Compare before / after</text>
+<text x="340" y="640" fill="#c8d1db" font-size="20">Check labels, lines and colors. Keep the original and a change record.</text>
+</g></svg>

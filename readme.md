@@ -1,71 +1,79 @@
 # Black Background Figures
 
-Repository: [LinfengHarryHu/black-background-figures](https://github.com/LinfengHarryHu/black-background-figures).
+**Make scientific figures fit black-background slides. Keep the data and meaningful colors.**
 
-**Deterministic color adaptation for scientific slides, with an auditable source-to-output record.** This is a small Python tool and reusable AI-assistant skill. It does not use a generative image model.
+White boxes can distract on a dark slide. This skill helps adapt plots, diagrams and paper figures so the slide feels consistent and the science stays readable.
 
-An AI assistant can help select a workflow and parameters, or write the code. The image-processing step executes explicit pixel rules. For selected input pixels at the same coordinates, neutral inversion computes:
+It chooses a suitable method, runs color-processing scripts, and checks the result. **It does not use AI to redraw the figure.**
 
-`(R, G, B, A) → (255 − R, 255 − G, 255 − B, A)`
+![How the skill adapts a figure: choose a method, change the presentation, check the result](examples/workflow.svg)
 
-Unselected and protected pixels are unchanged. Dimensions and pixel positions are unchanged. The default selects exactly neutral pixels; a specified tolerance can include near-neutral colors. Optional exact categorical remapping is explicit and rejects observed color collisions.
+## See the results
 
-**These guarantees do not mean every detail remains equally visible.** Contrast between regions and shading can change. Before/after review remains necessary; retain a white panel whenever a dark adaptation obscures evidence.
+Four worked examples. Click any image to enlarge it. Complex pictures need their regions checked and configured; this is not a one-click filter for every image.
 
-![Synthetic example: original and deterministic color adaptation](examples/synthetic_dark.comparison.png)
+### Color-coded schematics
 
-The example is an original, hand-coded test drawing, not a published figure, experimental image or AI-generated illustration.
+Keep the colored symbols and their letters. Change the background and connecting lines. Synthetic example.
 
-## Install and use
+[![Original and adapted color-coded schematic](examples/showcase/02_schematic_comparison.png)](examples/showcase/02_schematic_comparison.png)
 
-Python 3.9 or newer; NumPy and Pillow. No model, API key or network access is needed to process an image.
+### Real molecular structures
+
+Left: original. Middle: one rule across the image. Right: separate rules with the labels protected. Both use tolerance 20. The white label text survives; some fine rims remain.
+
+[![Original, global baseline and region-aware molecular structure crops](examples/showcase/03_structures_comparison.png)](examples/showcase/03_structures_comparison.png)
+
+Source: Yoon et al., *Science* (2026), Fig. 1F, [doi:10.1126/science.aei3472](https://doi.org/10.1126/science.aei3472). Third-party figure excerpts; their original rights still apply.
+
+### Plots from your own data
+
+Have the plotting code? Render the same curves and error bars with a dark style. Synthetic data, rendered from source.
+
+[![Same synthetic curves rendered on light and dark backgrounds](examples/showcase/01_curves_comparison.png)](examples/showcase/01_curves_comparison.png)
+
+### Heatmaps with protected measurements
+
+Change the surrounding background and labels. Leave the heatmap and colorbar pixels untouched. Synthetic data.
+
+[![Synthetic heatmap with unchanged data region and colorbar](examples/showcase/04_heatmap_comparison.png)](examples/showcase/04_heatmap_comparison.png)
+
+[Methods and review limits](examples/showcase/readme.md) · [Recorded pixel checks](examples/showcase/verification.json)
+
+## Use it with an AI assistant
+
+Copy this repository into your assistant's skills folder as `black-background-figures` (without `.git`). Install the Python dependencies below. Then attach an original figure and ask:
+
+> Use black-background-figures to adapt this figure for a black slide. Keep the category colors and readable labels. Show me the before/after comparison.
+
+The assistant follows [SKILL.md](SKILL.md). Already have a good dark version? Keep it. Small harmless fringes are fine; readable content matters more than a perfectly clean edge.
+
+## Run the scripts yourself
+
+Python 3.9+, NumPy and Pillow. The processing scripts run locally, without a model or API key.
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
 python -m pip install -r requirements.txt
-
-python scripts/pixel_theme.py examples/synthetic_original.png my_dark.png --kind line-art
-python scripts/verify_theme.py my_dark.json --source examples/synthetic_original.png
-python -m unittest discover -s tests -v
+python scripts/pixel_theme.py examples/synthetic_original.png dark.png --kind line-art
+python scripts/verify_theme.py dark.json --source examples/synthetic_original.png
 ```
 
-Use a new output name for each variant. Commands refuse to overwrite either the output or its audit sidecars.
-
-The helper accepts 8-bit L/LA/RGB/RGBA PNG. It refuses unsupported precision, indexed palettes, animation and non-identity EXIF orientation. Preserve raw scientific files; exporting a presentation PNG is a separate, documented preprocessing operation. Color profiles and supported color-metadata chunks are retained. A grayscale ICC profile requires a separate RGB export before inversion. Output is losslessly encoded, but inverted pixels are deliberately different from the source; arbitrary source-file metadata is not promised to be preserved.
-
-For a measurement image that should stay unchanged:
+For mixed figures, create a region config, inspect the image, and edit the config before applying it:
 
 ```bash
-python scripts/pixel_theme.py original_gel.png gel_copy.png --kind measurement --mode keep
+python scripts/region_theme.py init original.png regions.json
+python scripts/region_theme.py apply original.png dark.png --config regions.json
+python scripts/region_theme.py verify dark.json --source original.png
 ```
 
-This copies the source file byte-for-byte. A gel, fluorescence image, microscopy image or quantitative colormap should not be inverted merely to match a theme.
+The starter config changes nothing until you edit it. See [region settings](references/regions.md) and [CLI details](references/cli.md).
 
-## What is recorded and checked
+## What you get
 
-Each transformation produces `name.png`, `name.mask.png`, `name.comparison.png` and `name.json`. The JSON includes source/output/mask hashes, parameters, image dimensions, decoded-pixel hashes, tool version, script hash and runtime versions.
+An adapted image, a before/after comparison, masks showing the selected pixels, and a record of the settings. The verifier checks that the saved image matches those settings. **You still need to look at the result:** a correct color change can make a faint bond or label harder to see.
 
-The read-only verifier reopens the actual saved files and replays the declared transformation. It checks exact output pixels, selection mask, file/pixel hashes, alpha, dimensions, unselected pixels and color metadata. For neutral inversion without categorical remapping, applying the inverse at the saved mask restores the original decoded pixels exactly. The verifier shares the versioned transform implementation; tests also check explicit expected pixels and tamper detection.
+Keep intensity images such as gels and microscopy on their original background. Protect quantitative color scales in mixed figures. If a dark version loses useful detail, use the original on a light panel.
 
-Keep an attributable original source beside these records. Hashes establish identity relative to a retained reference; they are not a digital signature or proof that a supplied original is authentic. This is **traceability and reproducibility**, not a certified forensic or scientific-integrity system. [Detailed guarantees and limitations](references/verification.md).
+[Checks and disclosure](references/verification.md) · [Troubleshooting](references/visual-decisions.md) · [Development record](progress.md)
 
-## Scientific workflow
-
-- **Data or coordinates available:** restyle the original plotting/rendering code with unchanged data. Retain a separate data/coordinate manifest. The pixel verifier does not audit this route.
-- **Only a publication image available:** use a documented pixel-only transformation when suitable. Do not redraw or reconstruct evidence.
-- **Measured intensity or complex shading:** retain the original on its original background when adaptation could alter interpretation.
-
-[Palette guidance](references/palette.md) favors readable colors on black and redundant labels/shapes. Molecular categories and their legends retain their meaning.
-
-## AI disclosure for a presentation
-
-> AI assistance was used to develop the code and select presentation settings. Where indicated, figures were adapted using deterministic pixel-color transformations, not generative image synthesis. Image dimensions and pixel positions were preserved, with no geometric resampling or content reconstruction. The source images, transformation parameters, masks and verification records are retained. The adapted figures were visually compared with the originals.
-
-Use the last sentence only after performing that review. For figures rendered from public molecular coordinates or restyled from data, disclose that separate method and cite the source. This statement concerns figure preparation only; disclose other AI assistance where relevant.
-
-## Use as a skill
-
-The repository root is a self-contained skill folder. Copy it as `black-background-figures` into your assistant's local skills directory, excluding `.git` and any private figures. [SKILL.md](SKILL.md) provides the agent workflow. The CLI can be used independently of an AI assistant.
-
-Version: **0.2.0, review release**. See [progress](progress.md) for tested behavior and publication status. No third-party paper images, manuscripts or personal project paths are included. Licensing is pending the maintainer's choice; this package does not yet grant a separate open-source license.
+Version **0.3.0**. A software license has not yet been selected. Third-party figures retain their original rights.
