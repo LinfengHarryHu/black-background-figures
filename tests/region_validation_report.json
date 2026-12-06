@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-05",
+  "tests": 38,
+  "legacy_tests": 20,
+  "region_tests": 18,
+  "skill_validation": "passed",
+  "cli_init_apply_verify": "passed",
+  "synthetic_example_verification_checks": 17,
+  "synthetic_visual_review": "agent inspected comparison, selection and review masks; color, highlight and label text visible; black outlines blend into black background",
+  "user_acceptance": "not claimed",
+  "real_image_benchmark": "not performed",
+  "legacy_pixel_and_verifier": "unchanged"
+}
