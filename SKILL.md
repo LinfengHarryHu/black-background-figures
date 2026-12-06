@@ -1,33 +1,51 @@
 ---
 name: black-background-figures
-description: Adapt scientific figures for black-background slides using unchanged source data or deterministic pixel color transforms, with hashes, masks and replay verification. Preserve molecular colors and provenance; retain measurement images and unsuitable shaded figures on their original background.
+description: Adapt scientific figures for black-background slides while preserving data and meaningful colors. Use unchanged source data or coordinates for rerendering, or deterministic pixel rules for publication images, including mixed panels and near-white fringes. Retain measured-intensity images when theme conversion would alter interpretation.
 ---
 
 # Black-background scientific figures
 
-Choose the route from the source's provenance. A dark theme never justifies reconstructing scientific evidence.
+Aim for readable scientific content on the intended slide, with preserved identities and evidence. A thin residual fringe is acceptable when it does not obscure a label, bond, arrow or category. Do not optimize for a perfectly black silhouette at the expense of content.
 
-1. **Existing plotting/rendering code and data or coordinates:** make a presentation variant from the same observations, analysis and coordinates. Change style and camera only as appropriate. Preserve units, uncertainty, atom/chain identity and legend meaning. Keep the original code/data and a source manifest. This route is not verified by the pixel helper.
-2. **Published image only:** preserve the original and use the deterministic helper below for suitable line art. Do not trace, redraw, sharpen, denoise, erase, invent bonds, resample observations or use generative image editing. An independently documented crop is a separate operation.
-3. **Gels, fluorescence, microscopy, continuous color scales or shaded figures with lost detail:** retain original pixels on a light panel. Measurement brightness is evidence. Use `--kind measurement --mode keep` for a byte-identical copy.
+## Inspect and choose
 
-Read [palette guidance](references/palette.md) when choosing colors and [verification/disclosure boundaries](references/verification.md) before reporting an image as verified. Keep category labels and legends. Do not promise that all details remain equally visible after color changes.
+Inspect the supplied image before running a conversion. Determine whether it is an original, a source render or an already adapted result. Treat user-approved results as quality references; do not invert them again or infer an original from them. For further conversion, use the retained original. Ask for it only if the requested change depends on missing source information.
 
-## Deterministic pixel workflow
+Choose by provenance and the roles within each panel, not by file extension:
 
-Install the Python dependencies in `requirements.txt`. Use **8-bit PNG** presentation copies, retaining the original publication or scientific raw file separately. The helper refuses high-bit-depth, palette, animated and rotated-EXIF inputs rather than silently changing their meaning. A grayscale ICC-profile input needs a separately documented RGB export.
+| Available asset / visible content | Preferred route |
+| --- | --- |
+| Plot data, plotting source, molecular coordinates or editable artwork | Restyle or rerender from the same data/coordinates; preserve observations, units, uncertainty, identity and legend meaning. Keep the original. |
+| Flat line art on a light background | Exact-neutral pixel inversion, with colored label boxes protected where needed. |
+| Text mixed with shaded structures, near-white backgrounds or enclosed white spaces | Region-aware rules after visual inspection; see [regions](references/regions.md). |
+| Gels, microscopy, fluorescence, density or continuous measured color scales | Keep the original on a light panel; protect measured subpanels in mixed figures. |
+| Already usable dark image | Keep it. Evaluate it at its intended display size before proposing changes. |
+
+For a published image, preserve the original crop and aspect ratio. Do not trace curves, reconstruct structures, erase bands, denoise, sharpen, interpolate observations or use generative image editing. A PNG export from another format is a separate documented preprocessing step; it cannot recover detail lost in a screenshot.
+
+## Apply the smallest sufficient change
+
+**Simple line art:**
 
 ```bash
-python scripts/pixel_theme.py original.png dark.png --kind line-art
+python scripts/pixel_theme.py original.png dark.png --kind line-art --mode neutral-invert
 python scripts/verify_theme.py dark.json --source original.png
 ```
 
-Default `--chroma-tolerance 0` inverts only exactly achromatic RGB pixels. All RGB channels at selected coordinates become `255 - channel`; alpha is unchanged. A nonzero tolerance up to 32 includes near-neutral colored pixels, so **do not claim all colored pixels are unchanged** when using it. Inspect antialiased edges before increasing tolerance.
+The default selects exactly achromatic pixels. Their RGB channels become `255 - channel`; colored pixels and alpha stay unchanged. It preserves dimensions and pixel locations, not necessarily perceived contrast. Use repeated `--protect x,y,w,h` for colored labels with readable black or white text. Do not blindly invert all text: assess each label against its own background.
 
-`--protect x,y,width,height` excludes a rectangle, in input pixel coordinates. `--color-map map.json` supplies exact `#RRGGBB` pairs applied to the original pixel colors, overriding inversion at those pixels. Apply the same category mapping to its legend; protect measurements. Maps that merge distinct observed source colors are refused. Arbitrary remapping is not advertised as having the same inverse guarantee as neutral inversion.
+**Mixed figures:** read [region configuration](references/regions.md). Initialize a source-bound config with `python scripts/region_theme.py init original.png regions.json`, then define actual region roles. The generated config keeps everything unchanged until edited. Use neutral inversion for text on a plain background, bright-only inversion for reviewed blank spaces, and exterior-connected inversion for background around shaded objects. Protect colored labels, highlights and measured regions as appropriate. Connectivity is a heuristic, not object recognition.
 
-The helper produces output PNG, selection-mask PNG, before/after comparison and a JSON manifest with parameters, tool/dependency versions and hashes. Existing outputs or sidecars are never overwritten. Source paths in the manifest are basenames; use `--source` and `--output` overrides if moving the files.
+Start at tolerance 0. Increase tolerance only within a visually identified region when near-neutral background is demonstrably missed. Inspect what the added mask selects; neither tolerance 20 nor minimum channel 220 is a universal preset. Use the original for every candidate. Never chain conversions to remove remnants.
 
-Run verification against the saved output, then inspect original/adapted views and the intended slide. Check faint lines, minus signs, error bars, atom colors, arrows, legends and shading. Record accepted/rejected status separately with reasons. A valid replay proves only that the documented transformation produced those pixels relative to the supplied source. It cannot establish the source's authenticity or perceptual equivalence.
+For common failures, candidate comparison and stopping criteria, read [visual decisions](references/visual-decisions.md). Avoid generating a large parameter grid. Prefer one conservative baseline and one targeted revision when there is a visible defect to resolve.
 
-Keep source, output, manifest, mask and verification result together with the slide provenance. If the dark version loses clarity, use the original light panel. Project-specific language, typography and author preferences belong in project instructions rather than this reusable skill.
+Keep existing categorical colors and their legends. If a color is unreadable on black, prefer rerendering when possible or explicit, jointly documented category/legend remapping; `--color-map` supports exact RGB pairs only. Do not remap measured colormaps or shaded structures as if they were flat categories. See [palette guidance](references/palette.md) only when choosing colors.
+
+## Verify and finish
+
+Run the appropriate saved-file verifier. Then inspect the original/adapted pair at the intended display size and check relevant edges at full resolution or magnified: labels, minus signs, arrows, thin bonds, error bars, dark structures, colors and legends. Review both masks for the region route; its review mask is not a complete ambiguity detector.
+
+Accept a variant when its scientific content and labels remain readable and no meaning-bearing feature is lost. Record minor residual fringes if acceptable; stop when removing them would require guessing or weaken a real feature. If uncertain, keep a light panel. A pixel-check pass is separate from visual review and user approval.
+
+Deliver the selected image and a short statement of method, verification, remaining visible limitations and review status. Keep the attributable original, source hashes, parameters/config, masks and comparison beside the asset. Existing files are not overwritten. Do not call a result user-approved without actual approval. Follow the current project's slide language, fonts and sizes; this reusable skill imposes no project-specific typography or molecular palette.

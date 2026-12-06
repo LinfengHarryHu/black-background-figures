@@ -16,6 +16,19 @@ Unselected and protected pixels are unchanged. Dimensions and pixel positions ar
 
 The example is an original, hand-coded test drawing, not a published figure, experimental image or AI-generated illustration.
 
+## Mixed figures and residual fringes
+
+Mixed figures can now use human-defined regions for text, bright background and exterior-connected background, with protected legends. See [region configuration and limitations](references/regions.md). `scripts/region_theme.py` provides apply and saved-file verification commands; `examples/make_region_example.py` generates a runnable synthetic demonstration. Use separate rules for background, text and shaded structures. Protect readable text inside colored labels. Minor residual fringes are acceptable when they preserve content; see [visual decisions and stopping criteria](references/visual-decisions.md).
+
+```bash
+python scripts/region_theme.py init original.png regions.json
+# Inspect the source and edit the generated keep-only config.
+python scripts/region_theme.py apply original.png dark_region.png --config regions.json
+python scripts/region_theme.py verify dark_region.json --source original.png
+```
+
+Original regions/configuration must be reviewed for each image. The method does not guarantee automatic foreground/background identification or removal of every fringe. Automated checks and visual acceptance of a scientific figure are separate; see [progress](progress.md) for validation status.
+
 ## Install and use
 
 Python 3.9 or newer; NumPy and Pillow. No model, API key or network access is needed to process an image.
@@ -68,4 +81,4 @@ Use the last sentence only after performing that review. For figures rendered fr
 
 The repository root is a self-contained skill folder. Copy it as `black-background-figures` into your assistant's local skills directory, excluding `.git` and any private figures. [SKILL.md](SKILL.md) provides the agent workflow. The CLI can be used independently of an AI assistant.
 
-Version: **0.2.0, review release**. See [progress](progress.md) for tested behavior and publication status. No third-party paper images, manuscripts or personal project paths are included. Licensing is pending the maintainer's choice; this package does not yet grant a separate open-source license.
+Version: **0.3.0 source candidate**. The legacy pixel helper remains unchanged. See [progress](progress.md) for tested behavior and publication status. No third-party paper images, manuscripts or personal project paths are included. Licensing is pending the maintainer's choice; this package does not yet grant a separate open-source license.

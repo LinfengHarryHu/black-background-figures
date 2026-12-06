@@ -1,5 +1,15 @@
 # Progress
 
+## 0.3.0 candidate — 2026-12-05
+
+Prepared region-aware processing for the public package. Added a safe `init` command that binds a keep-only config to the actual source, clearer routing by panel roles, explicit protection of readable colored labels, and visual acceptance with tolerable residual fringes. Removed project-specific typography and molecular palette requirements from the reusable instructions. The legacy pixel helper is unchanged.
+
+Validation: all 38 tests passed (20 legacy, 18 region tests); skill metadata validation passed in an isolated PyYAML environment; the init/apply/verify CLI round trip passed. The synthetic region example passed all 17 replay checks. Its comparison, selection mask and review mask were inspected: colored areas, the enclosed white highlight and black text on the yellow label remain visible. Black outlines blend into the dark background in this fixture, illustrating why each real figure still needs visual review. No broad real-image benchmark or independent user acceptance is claimed.
+
+Publication: prepared on an isolated review branch, pending remote upload. No real paper images or user attachments are included. Next: publish the source update and gather varied real-image feedback before adding new transformation algorithms.
+
+2026-12-01: Added 0.3.0-local region-aware apply/verify tool, source-bound JSON configs, rectangle unions, explicit overlap/protection priority, four-connected background selection with optional manual seeds, selection/review masks, documentation and a synthetic example generator. All 35 tests passed (20 legacy + 15 region-specific). Real source replay matched the user-favored trial exactly; original scientific assets remain outside this package. Installed the new files into the local skill without modifying its legacy helper. No slides changed and no upload or GitHub mutation performed. Next: apply to individual images only within the user's requested scope and review remaining thin fringes; no publication planned without authorization.
+
 ## 0.2.0 review release — 2026-11-23
 
 Prepared the 0.2.0 source package for the public repository [LinfengHarryHu/black-background-figures](https://github.com/LinfengHarryHu/black-background-figures), containing the skill, CLI, verifier, palette guidance, disclosure language, synthetic example and tests. This package does not replace an existing live installation. A source publication is distinct from a tagged release.
