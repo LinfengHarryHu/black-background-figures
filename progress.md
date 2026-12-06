@@ -1,12 +1,16 @@
 # Progress
 
+## Showcase update — 2026-12-05
+
+Prepared four README comparison boards: synthetic source plots, colored schematics, protected heatmaps, and attributed real molecular-structure excerpts. The user authorized displaying all four examples. The gallery identifies each method, preserves the distinction between pixel verification and source rerendering, and records residual artifacts. No conversion code changed. Local links and image files checked; remote publication is verified separately in the project receipt.
+
 ## 0.3.0 candidate — 2026-12-05
 
 Prepared region-aware processing for the public package. Added a safe `init` command that binds a keep-only config to the actual source, clearer routing by panel roles, explicit protection of readable colored labels, and visual acceptance with tolerable residual fringes. Removed project-specific typography and molecular palette requirements from the reusable instructions. The legacy pixel helper is unchanged.
 
 Validation: all 38 tests passed (20 legacy, 18 region tests); skill metadata validation passed in an isolated PyYAML environment; the init/apply/verify CLI round trip passed. The synthetic region example passed all 17 replay checks. Its comparison, selection mask and review mask were inspected: colored areas, the enclosed white highlight and black text on the yellow label remain visible. Black outlines blend into the dark background in this fixture, illustrating why each real figure still needs visual review. No broad real-image benchmark or independent user acceptance is claimed.
 
-Publication: uploaded to `improve-region-workflow` for review. The uploaded source tree was fetched and matched the tested local candidate byte-for-byte. The default branch and installed skill have not been replaced; no tagged release was created. No real paper images or user attachments are included. Next: review the candidate, then gather varied real-image feedback before adding new transformation algorithms.
+Publication: uploaded to `improve-region-workflow` for review. The uploaded source tree was fetched and matched the tested local candidate byte-for-byte. The default branch and installed skill have not been replaced; no tagged release was created. The subsequent showcase update includes explicitly requested, attributed third-party figure excerpts. Next: review the candidate, then gather varied real-image feedback before adding new transformation algorithms.
 
 2026-12-01: Added 0.3.0-local region-aware apply/verify tool, source-bound JSON configs, rectangle unions, explicit overlap/protection priority, four-connected background selection with optional manual seeds, selection/review masks, documentation and a synthetic example generator. All 35 tests passed (20 legacy + 15 region-specific). Real source replay matched the user-favored trial exactly; original scientific assets remain outside this package. Installed the new files into the local skill without modifying its legacy helper. No slides changed and no upload or GitHub mutation performed. Next: apply to individual images only within the user's requested scope and review remaining thin fringes; no publication planned without authorization.
 

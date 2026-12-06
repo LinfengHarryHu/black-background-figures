@@ -12,9 +12,39 @@ Unselected and protected pixels are unchanged. Dimensions and pixel positions ar
 
 **These guarantees do not mean every detail remains equally visible.** Contrast between regions and shading can change. Before/after review remains necessary; retain a white panel whenever a dark adaptation obscures evidence.
 
-![Synthetic example: original and deterministic color adaptation](examples/synthetic_dark.comparison.png)
+## Examples: light to dark
 
-The example is an original, hand-coded test drawing, not a published figure, experimental image or AI-generated illustration.
+Four worked examples show when to rerender from source, when to adapt pixels, and what to protect. Each image links to its full-size version. Region configurations are chosen after inspection; these are reviewed examples, not a benchmark of automatic conversion.
+
+### Color-coded schematics
+
+For mechanism diagrams and teaching figures: preserve category colors and readable black letters inside colored symbols while adapting the page and connecting lines. Original synthetic artwork.
+
+[![Original and adapted color-coded schematic](examples/showcase/02_schematic_comparison.png)](examples/showcase/02_schematic_comparison.png)
+
+### Real molecular structures
+
+For literature figures: original crops, a global neutral-inversion baseline, and the current region configuration. Both conversions use tolerance 20; protecting the colored labels retains their original white lettering. Fine rims and speckled shading remain visible.
+
+[![Original, global baseline and region-aware molecular structure crops](examples/showcase/03_structures_comparison.png)](examples/showcase/03_structures_comparison.png)
+
+Source: Yoon et al., *Science* (2026), Fig. 1F, [doi:10.1126/science.aei3472](https://doi.org/10.1126/science.aei3472). Third-party figure excerpts, shown with their color-adapted versions for method comparison; attribution does not make the underlying artwork repository-owned or grant a reuse license.
+
+### Plots from your own data
+
+For research talks: rerender the same data, axes, markers, error bars and category colors with a dark style. This is the source-code workflow, not pixel conversion. Original synthetic data; no experimental result is implied.
+
+[![Same synthetic curves rendered on light and dark backgrounds](examples/showcase/01_curves_comparison.png)](examples/showcase/01_curves_comparison.png)
+
+### Heatmaps with protected measurements
+
+For quantitative color scales: change the surrounding background and text while leaving the matrix and colorbar pixel-identical. Original synthetic matrix; this does not demonstrate conversion of measured intensity values.
+
+[![Synthetic heatmap with unchanged data region and colorbar](examples/showcase/04_heatmap_comparison.png)](examples/showcase/04_heatmap_comparison.png)
+
+[Methods and review limits](examples/showcase/readme.md) · [Recorded pixel checks](examples/showcase/verification.json)
+
+The earlier [minimal synthetic example](examples/synthetic_dark.comparison.png) remains available as a runnable CLI fixture.
 
 ## Mixed figures and residual fringes
 
@@ -81,4 +111,4 @@ Use the last sentence only after performing that review. For figures rendered fr
 
 The repository root is a self-contained skill folder. Copy it as `black-background-figures` into your assistant's local skills directory, excluding `.git` and any private figures. [SKILL.md](SKILL.md) provides the agent workflow. The CLI can be used independently of an AI assistant.
 
-Version: **0.3.0 source candidate**. The legacy pixel helper remains unchanged. See [progress](progress.md) for tested behavior and publication status. No third-party paper images, manuscripts or personal project paths are included. Licensing is pending the maintainer's choice; this package does not yet grant a separate open-source license.
+Version: **0.3.0 source candidate**. The legacy pixel helper remains unchanged. See [progress](progress.md) for tested behavior and publication status. The showcase includes attributed third-party figure excerpts; manuscripts and personal project paths are excluded. Licensing is pending the maintainer's choice; this package does not yet grant a separate open-source license.
