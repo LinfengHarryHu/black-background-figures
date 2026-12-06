@@ -1,5 +1,9 @@
 # Progress
 
+## README languages — 2026-12-06
+
+Added Simplified and Traditional Chinese README pages with top-of-page links between all three languages. English remains the repository default. Translated the workflow diagram; the four original comparison boards are shared. CLI commands, source attribution and limits remain equivalent. Processing scripts and SKILL.md are unchanged.
+
 ## 0.3.0 publication update — 2026-12-05
 
 The maintainer approved merging PR #1 and updating the installed skill. Rewrote the README in plain language, added a workflow diagram, and shortened the skill entrypoint. Moved CLI detail into a linked reference; preserved the scientific-content constraints and added two lessons from the showcase (tinted text and protection around circular symbols). The four examples stay visible in the README. Processing code is unchanged. Merge and installation receipts are checked separately; older entries below describe their status at the time.
