@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+<title id="title">讓科學圖適合黑底投影片</title>
+<desc id="desc">檢查原圖，選擇處理方法，再比較結果。保留資料、有意義的配色與測量區域。</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#72dbcc" stroke-width="1.5"/></marker></defs>
+<rect width="1200" height="680" rx="22" fill="#10151c"/>
+<g font-family="Arial Unicode MS, Microsoft YaHei, PingFang TC, sans-serif">
+<text x="48" y="55" fill="#72dbcc" font-size="17" font-weight="700" letter-spacing="2">BLACK BACKGROUND FIGURES</text>
+<text x="48" y="104" fill="#f5f6f8" font-size="36" font-weight="700">換成黑底，科學內容不變。</text>
+<text x="48" y="140" fill="#b9c3d0" font-size="20">依圖片選擇方法，檢查每一處改變。</text>
+<!-- Original and adapted miniature line-art drawings are illustrative. -->
+<rect x="48" y="184" width="280" height="206" rx="12" fill="#ffffff"/>
+<text x="70" y="218" fill="#202733" font-size="18" font-weight="700">你的原圖</text>
+<path d="M78 352H302M86 352V246" stroke="#252d36" stroke-width="2" fill="none"/>
+<path d="M90 258C145 257 145 326 208 332S276 337 294 337" fill="none" stroke="#dc5697" stroke-width="4"/>
+<path d="M90 277C152 275 173 297 210 302S265 310 294 311" fill="none" stroke="#398fbb" stroke-width="4"/>
+<circle cx="248" cy="253" r="16" fill="#ffd35a"/><text x="242" y="259" font-size="18" font-weight="700" fill="#161b22">A</text>
+<path d="M346 286H408" stroke="#72dbcc" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="432" y="206" width="336" height="164" rx="12" fill="#1c2935" stroke="#425568"/>
+<text x="600" y="247" text-anchor="middle" fill="#f5f6f8" font-size="24" font-weight="700">調整樣式或顏色</text>
+<text x="600" y="285" text-anchor="middle" fill="#d2dae3" font-size="20">保留分類配色。</text>
+<text x="600" y="317" text-anchor="middle" fill="#d2dae3" font-size="20">保護清楚的標籤。</text>
+<text x="600" y="346" text-anchor="middle" fill="#72dbcc" font-size="17">不使用 AI 重畫</text>
+<path d="M787 286H849" stroke="#72dbcc" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="872" y="184" width="280" height="206" rx="12" fill="#000000" stroke="#425568"/>
+<text x="894" y="218" fill="#f5f6f8" font-size="18" font-weight="700">適合黑底投影片</text>
+<path d="M902 352H1126M910 352V246" stroke="#e2e7ed" stroke-width="2" fill="none"/>
+<path d="M914 258C969 257 969 326 1032 332S1100 337 1118 337" fill="none" stroke="#dc5697" stroke-width="4"/>
+<path d="M914 277C976 275 997 297 1034 302S1089 310 1118 311" fill="none" stroke="#398fbb" stroke-width="4"/>
+<circle cx="1072" cy="253" r="16" fill="#ffd35a"/><text x="1066" y="259" font-size="18" font-weight="700" fill="#161b22">A</text>
+<!-- Three routes, not three mandatory sequential operations. -->
+<g fill="#17212c" stroke="#344352"><rect x="48" y="423" width="352" height="146" rx="12"/><rect x="424" y="423" width="352" height="146" rx="12"/><rect x="800" y="423" width="352" height="146" rx="12"/></g>
+<g font-size="22" font-weight="700" fill="#f5f6f8"><text x="70" y="459">有原始資料或程式碼？</text><text x="446" y="459">只有一張圖片？</text><text x="822" y="459">亮度本身代表資料？</text></g>
+<g font-size="20" fill="#b9c3d0"><text x="70" y="497">使用相同資料</text><text x="70" y="529">或分子座標，重新配色。</text><text x="446" y="497">只改變選定的顏色。</text><text x="446" y="529">不同區域，使用不同規則。</text><text x="822" y="497">保留測量區域的像素。</text><text x="822" y="529">需要時保留淺底圖塊。</text></g>
+<path d="M48 602H1152" stroke="#344352"/>
+<text x="48" y="640" fill="#72dbcc" font-size="21" font-weight="700">比較處理前後</text>
+<text x="340" y="640" fill="#c8d1db" font-size="20">檢查標籤、線條和配色。保留原圖及處理紀錄。</text>
+</g></svg>
