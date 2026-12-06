@@ -1,5 +1,9 @@
 # Progress
 
+## 0.3.0 publication update — 2026-12-05
+
+The maintainer approved merging PR #1 and updating the installed skill. Rewrote the README in plain language, added a workflow diagram, and shortened the skill entrypoint. Moved CLI detail into a linked reference; preserved the scientific-content constraints and added two lessons from the showcase (tinted text and protection around circular symbols). The four examples stay visible in the README. Processing code is unchanged. Merge and installation receipts are checked separately; older entries below describe their status at the time.
+
 ## Showcase update — 2026-12-05
 
 Prepared four README comparison boards: synthetic source plots, colored schematics, protected heatmaps, and attributed real molecular-structure excerpts. The user authorized displaying all four examples. The gallery identifies each method, preserves the distinction between pixel verification and source rerendering, and records residual artifacts. No conversion code changed. Local links and image files checked; remote publication is verified separately in the project receipt.
