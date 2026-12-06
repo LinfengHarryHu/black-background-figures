@@ -1,5 +1,9 @@
 # Progress
 
+## Audience motivation — 2026-12-06
+
+Updated the opening paragraph in all three README languages to explain the practical motivation: accommodating viewers who find large, bright white areas uncomfortable while preserving scientific information. Kept it brief, with no disease-specific or universal accessibility claims. Next: gather feedback on the existing workflow and examples.
+
 ## README languages — 2026-12-06
 
 Added Simplified and Traditional Chinese README pages with top-of-page links between all three languages. English remains the repository default. Translated the workflow diagram; the four original comparison boards are shared. CLI commands, source attribution and limits remain equivalent. Processing scripts and SKILL.md are unchanged.

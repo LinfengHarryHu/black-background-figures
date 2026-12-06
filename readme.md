@@ -4,7 +4,7 @@
 
 **Make scientific figures fit black-background slides. Keep the data and meaningful colors.**
 
-White boxes can distract on a dark slide. This skill helps adapt plots, diagrams and paper figures so the slide feels consistent and the science stays readable.
+This skill grew from a practical need: accommodating viewers who find large, bright white areas uncomfortable. It adapts scientific figures for dark slides while preserving meaningful colors, labels and data, so presenters can respond to their audience's needs without losing scientific information.
 
 It chooses a suitable method, runs color-processing scripts, and checks the result. **It does not use AI to redraw the figure.**
 
